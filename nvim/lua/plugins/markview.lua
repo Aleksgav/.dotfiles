@@ -1,12 +1,12 @@
 -- markdown-only note colors (solarized palette). A color per heading level, like org-level-N
 -- (otherwise every level falls back to `Title`); markview builds its heading colors from these.
 local highlights = {
-  ["@markup.heading.1.markdown"] = { fg = "#ede7d3", bold = true },
-  ["@markup.heading.2.markdown"] = { fg = "#6d71c4", bold = true },
-  ["@markup.heading.3.markdown"] = { fg = "#268bd3", bold = true },
-  ["@markup.heading.4.markdown"] = { fg = "#29a298", bold = true },
-  ["@markup.heading.5.markdown"] = { fg = "#849900", bold = true },
-  ["@markup.heading.6.markdown"] = { fg = "#b28500", bold = true },
+  ["@markup.heading.1.markdown"] = { fg = "#fdf5e2", bold = true },
+  ["@markup.heading.2.markdown"] = { fg = "#9b9fec", bold = true },
+  ["@markup.heading.3.markdown"] = { fg = "#46acf5", bold = true },
+  ["@markup.heading.4.markdown"] = { fg = "#2aeddd", bold = true },
+  ["@markup.heading.5.markdown"] = { fg = "#b7f900", bold = true },
+  ["@markup.heading.6.markdown"] = { fg = "#ffbf00", bold = true },
   ["@markup.strong.markdown_inline"] = { fg = "#c94c16", bold = true },
   ["@markup.italic.markdown_inline"] = { fg = "#7f84db", italic = true },
   ["@markup.strikethrough.markdown_inline"] = { fg = "#576d74", strikethrough = true }, -- dimmed, like done items
