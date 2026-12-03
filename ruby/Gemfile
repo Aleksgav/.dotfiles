@@ -1,0 +1,12 @@
+source "https://rubygems.org"
+
+gem "ruby-lsp-rails"
+gem "rubocop"
+gem "rails"
+gem "kamal"
+gem "kramdown"
+gem "wavefile"
+gem "solargraph"
+gem "gettext"
+gem "multi_json"
+gem "erb"

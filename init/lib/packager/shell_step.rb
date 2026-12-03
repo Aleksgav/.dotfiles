@@ -23,7 +23,7 @@ module Packager
     # lines) and bare "\r" (progress frames, redrawn in place).
     def execute(context, &on_line)
       # Instead of an exception we get exit 127 on a missing program.
-      stdin, stdout, stderr, wait_thr = Open3.popen3('sh', '-c', make_command)
+      stdin, stdout, stderr, wait_thr = Bundler.with_unbundled_env { Open3.popen3('sh', '-c', make_command) }
 
       feed_password(stdin, context.pass) if @sudo_require
       stdin.close

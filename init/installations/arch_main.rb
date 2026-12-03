@@ -76,9 +76,7 @@ ArchMain = Packager::Installation.new do
   end
 
   group('Ruby toolchain') do
-    package ArchPkg::RubyGems
-    package ArchPkg::RubySolargraph
-    package ArchPkg::RubyRubocop
+    package ArchPkg::RubyGlobalGems
   end
 
   group('Python') do
