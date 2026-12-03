@@ -10,6 +10,12 @@ export GOPATH=$(go env GOPATH)
 
 export PATH="/usr/local/sbin:$GOPATH/bin:$PATH"
 
+# `npm i -g` prefix (~/.npmrc)
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# gems from `gem install` (--user-install via ~/.gemrc); one dir per Ruby ABI, e.g. ~/.local/share/gem/ruby/4.0.0
+export PATH="$(ruby -e 'print Gem.user_dir')/bin:$PATH"
+
 # Haskell toolchain (ghcup-managed: ghc, cabal, hls; ghcup itself via mise)
 export PATH="$HOME/.ghcup/bin:$HOME/.cabal/bin:$PATH"
 

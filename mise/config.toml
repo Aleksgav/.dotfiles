@@ -5,7 +5,7 @@ julia = { version = "latest", checksum_expr = '"sha256:" + filter(fromJSON(body)
 node = "latest"
 pnpm = "latest"
 ruby = "4.0.7"
-rust = "latest"
+rust = { version = "latest", components = ["rust-analyzer", "rust-src"] }
 stack = "latest"
 zig = "latest"
 zls = "latest"
@@ -16,3 +16,7 @@ idiomatic_version_file_enable_tools = []
 # Use precompiled Ruby binaries instead of building from source
 [settings.ruby]
 compile = false
+
+# `go install` → ~/go/bin (Go's default, on PATH) instead of the Go version's dir
+[settings.go]
+set_gobin = false
