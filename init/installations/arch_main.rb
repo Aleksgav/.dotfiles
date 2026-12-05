@@ -265,6 +265,13 @@ ArchMain = Packager::Installation.new do
     package ArchPkg::SystemConfigPrinter
   end
 
+  group('Scanning') do
+    package ArchPkg::Sane
+    package ArchPkg::SaneAirscan
+    package ArchPkg::IppUsb
+    package ArchPkg::SimpleScan
+  end
+
   # Only for laptops
   group('Laptop', chassis: :laptop) do
     package ArchPkg::Tlp
