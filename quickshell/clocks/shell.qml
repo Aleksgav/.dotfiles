@@ -75,15 +75,16 @@ ShellRoot {
     // Room the city column leaves for the time on its right.
     readonly property int wLabel: rowWidth - 84
     // The table view's columns. Each fits the widest entry it can get
-    // ("Vladivostok", "local", a time) with room to spare, so the table is
-    // wider than the card view; a longer city elides.
+    // ("Vladivostok", "30 May", "local", a time) with room to spare, so the
+    // table is wider than the card view; a longer city elides.
     readonly property int colCity: 84
     readonly property int colDay: 30
+    readonly property int colDate: 44
     readonly property int colZone: 36
     readonly property int colOffset: 46
     readonly property int colTime: 44
     readonly property int colGap: 10
-    readonly property int tableRowWidth: colCity + colDay + colZone + colOffset + colTime + colGap * 4
+    readonly property int tableRowWidth: colCity + colDay + colDate + colZone + colOffset + colTime + colGap * 5
     // The map view: equirectangular like land.svg, edge to edge across a card
     // as wide as the table's, and cropped to mapLatTop..mapLatBottom -- the
     // far north holds no land, and Antarctica no city. A degree is as many
@@ -762,7 +763,7 @@ ShellRoot {
                                             color: root.colSeparator
                                         }
 
-                                        // City over a quiet "day · zone · offset" line.
+                                        // City over a quiet "day date · zone · offset" line.
                                         Column {
                                             id: place
 
@@ -780,7 +781,7 @@ ShellRoot {
 
                                             Cell {
                                                 width: root.wLabel
-                                                text: [clockRow.modelData.day, clockRow.modelData.abbr,
+                                                text: [clockRow.modelData.day + " " + clockRow.modelData.date, clockRow.modelData.abbr,
                                                     clockRow.isLocal ? "local" : clockRow.modelData.delta].join("  ·  ")
                                                 color: root.colDim
                                                 font.pixelSize: root.uiSize - 2
@@ -821,6 +822,7 @@ ShellRoot {
 
                                     ColumnTitle { width: root.colCity; height: parent.height; text: "CITY" }
                                     ColumnTitle { width: root.colDay; height: parent.height; text: "DAY" }
+                                    ColumnTitle { width: root.colDate; height: parent.height; text: "DATE" }
                                     ColumnTitle { width: root.colZone; height: parent.height; text: "ZONE" }
                                     ColumnTitle {
                                         width: root.colOffset
@@ -881,6 +883,14 @@ ShellRoot {
                                                 width: root.colDay
                                                 height: parent.height
                                                 text: tableRow.modelData.day
+                                                color: root.colDim
+                                                font.pixelSize: root.uiSize - 1
+                                            }
+
+                                            Cell {
+                                                width: root.colDate
+                                                height: parent.height
+                                                text: tableRow.modelData.date
                                                 color: root.colDim
                                                 font.pixelSize: root.uiSize - 1
                                             }

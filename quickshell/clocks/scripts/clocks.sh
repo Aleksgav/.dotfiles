@@ -17,8 +17,10 @@ set -euo pipefail
 ZONES=(
   'Moscow|Europe/Moscow|55.76|37.62'
   'Seattle|America/Los_Angeles|47.61|-122.33'
+  'Florida|America/New_York|25.76|-80.19'
   'Vladivostok|Asia/Vladivostok|43.12|131.89'
   'Beijing|Asia/Shanghai|39.90|116.40'
+  'Pacific|America/Los_Angeles'
   'UTC|UTC'
 )
 
@@ -63,14 +65,16 @@ local_minutes=$(offset_minutes "$(date -d "@$now" +%z)")
 for entry in "${ZONES[@]}"; do
   IFS='|' read -r label zone lat lon <<< "$entry"
 
-  # One date(1) call per zone yields time, weekday, abbreviation and offset at once.
-  read -r ztime zday zabbr zoff < <(TZ="$zone" date -d "@$now" '+%H:%M %a %Z %z')
+  # One date(1) call per zone yields time, weekday, abbreviation, offset and
+  # date at once. The date ("4 Dec") holds a space, so it comes last, where
+  # read hands the rest of the line to one variable.
+  read -r ztime zday zabbr zoff zdate < <(TZ="$zone" date -d "@$now" '+%H:%M %a %Z %z %-d %b')
 
   delta=$(format_delta "$(($(offset_minutes "$zoff") - local_minutes))")
 
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$label" "$zone" "$ztime" "$zday" "$zabbr" "$delta" "$lat" "$lon"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$label" "$zone" "$ztime" "$zday" "$zdate" "$zabbr" "$delta" "$lat" "$lon"
 done | jq -R -s 'split("\n")
   | map(select(length > 0)
         | split("\t")
-        | { label: .[0], zone: .[1], time: .[2], day: .[3], abbr: .[4], delta: .[5],
-            lat: (.[6] | tonumber? // null), lon: (.[7] | tonumber? // null) })'
+        | { label: .[0], zone: .[1], time: .[2], day: .[3], date: .[4], abbr: .[5], delta: .[6],
+            lat: (.[7] | tonumber? // null), lon: (.[8] | tonumber? // null) })'
