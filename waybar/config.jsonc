@@ -20,6 +20,7 @@
     "modules-left": ["ext/workspaces"],
     "modules-center": ["custom/window"],
     "modules-right": [
+      "custom/taskdog",
       "idle_inhibitor",
       "custom/theme",
       "custom/updates-pacman",
@@ -65,6 +66,24 @@
       "escape": true,
       "max-length": 60,
       "tooltip": false,
+    },
+
+    "custom/taskdog": {
+      // In-progress task (else open-task count) from waybar/scripts/taskdog.sh, which
+      // reads the taskdog-server API; hidden when nothing is open or the server is down.
+      // Polled every 10 s, so edits made in the scratchpad show up within 10 s.
+      // signal 10 (RTMIN+10) is free (8/9 = updates) for a later refresh hook.
+      // Click toggles the same named scratchpad as Super+Alt+w (mango/config.conf) via
+      // mango IPC, so it never opens a second `taskdog tui` window.
+      "exec": "~/.config/waybar/scripts/taskdog.sh",
+      "return-type": "json",
+      "format": "{}",
+      "interval": 10,
+      "signal": 10,
+      "max-length": 40,
+      "escape": true,
+      "on-click": "mmsg dispatch toggle_named_scratchpad,scratch-taskdog,none,alacritty --class scratch-taskdog -e taskdog tui",
+      "tooltip": true,
     },
 
     "idle_inhibitor": {

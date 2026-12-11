@@ -131,6 +131,7 @@ window.top #workspaces button.hidden {
    (padding 0 10px, margin 0) → every cell is full bar height and flush, no 2px
    inset. Colors left per-module on purpose (launcher green, powermenu red,
    updates yellow-when-pending, notification gray). */
+#custom-taskdog,
 #custom-theme,
 #custom-updates-pacman,
 #custom-updates-aur,
@@ -193,6 +194,17 @@ window.top #workspaces button.hidden {
 #custom-updates-pacman.has-updates,
 #custom-updates-aur.has-updates {
   color: #f0c674;
+}
+
+/* taskdog — cyan while a task is in progress, red when anything is overdue */
+#custom-taskdog {
+  color: #c5c8c6;
+}
+#custom-taskdog.active {
+  color: #8abeb7;
+}
+#custom-taskdog.overdue {
+  color: #cc6666;
 }
 
 #pulseaudio.muted {

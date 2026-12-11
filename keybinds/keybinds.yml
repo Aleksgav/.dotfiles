@@ -49,6 +49,8 @@
       key: "Super + Alt + k"
     - name: "Toggle todo.txt (tuxedo)"
       key: "Super + Alt + t"
+    - name: "Toggle taskdog (taskdog tui)"
+      key: "Super + Alt + w"
 
 - name: "mango: system"
   keybinds:
