@@ -458,6 +458,7 @@ ArchMain = Packager::Installation.new do
     package ArchPkg::Evince
     package ArchPkg::Viewnior
     package ArchPkg::LibreOffice
+    package ArchPkg::ClaudeDesktop
   end
 
   group('Other') do
