@@ -11,7 +11,7 @@ zig = "latest"
 zls = "latest"
 
 [settings]
-idiomatic_version_file_enable_tools = []
+idiomatic_version_file_enable_tools = ["rust", "ruby", "node", "zig"]
 
 # Use precompiled Ruby binaries instead of building from source
 [settings.ruby]
