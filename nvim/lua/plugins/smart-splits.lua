@@ -14,7 +14,7 @@ return {
         opts = { move_cursor = { pane_or_tab = true } },
       },
     },
-    opts = { mux = { backend = "smart-splits-backend-zellij-lua" } },
+    opts = { mux = { backend = "smart-splits-backend-zellij-lua", warn_if_unusable = false } },
     keys = {
       { "<C-S-h>", function() require("smart-splits").move_cursor_left() end, desc = "Split/pane left" },
       { "<C-S-j>", function() require("smart-splits").move_cursor_down() end, desc = "Split/pane down" },
