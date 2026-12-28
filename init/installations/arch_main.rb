@@ -406,6 +406,7 @@ ArchMain = Packager::Installation.new do
     package ArchPkg::Swaybg
     package ArchPkg::Waybar
     package ArchPkg::Quickshell
+    package ArchPkg::Conky
     package ArchPkg::Wlogout
     package ArchPkg::Fuzzel
     package ArchPkg::Tofi
