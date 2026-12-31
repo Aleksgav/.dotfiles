@@ -145,6 +145,12 @@ ArchMain = Packager::Installation.new do
     package ArchPkg::Gitleaks
   end
 
+  group('Smart cards') do
+    package ArchPkg::Pcsclite
+    package ArchPkg::Ccid
+    package ArchPkg::Opensc
+  end
+
   group('YubiKey') do
     package ArchPkg::YubikeyManager
     package ArchPkg::YubikeyPersonalizationGui
@@ -173,6 +179,12 @@ ArchMain = Packager::Installation.new do
 
   group('AUR helper') do
     package ArchPkg::Yay
+  end
+
+  group('Rutoken') do
+    package ArchPkg::Rutoken
+    package ArchPkg::RutokenPlugin
+    package ArchPkg::ChromiumGost
   end
 
   group('System & hardware') do
