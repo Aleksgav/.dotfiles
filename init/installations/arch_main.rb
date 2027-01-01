@@ -371,6 +371,7 @@ ArchMain = Packager::Installation.new do
     package ArchPkg::Testdisk
     package ArchPkg::Himalaya
     package ArchPkg::MatchaClient
+    package ArchPkg::Yoro
     package ArchPkg::YtDlp
   end
 

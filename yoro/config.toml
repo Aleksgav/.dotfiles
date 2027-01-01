@@ -1,0 +1,6 @@
+# Folders must be real directories: yoro does not follow symlinks when scanning them.
+[[sources]]
+name = "local"
+type = "local"
+calendars = "~/pim/calendars"
+contacts = "~/pim/contacts"
